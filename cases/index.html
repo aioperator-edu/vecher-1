@@ -451,7 +451,7 @@ button{font:inherit;color:inherit}
    <div class="seg" id="upk" style="align-self:start;width:max-content"><button type="button" data-k="earn" class="on">Заработал</button><button type="button" data-k="self">Сделал себе</button></div>
    <div class="fld"><label for="up-t">Что сделал</label><input type="text" id="up-t" placeholder="Например: продал сайт стоматологии" autocomplete="off"></div>
    <div class="fld"><label for="up-v" id="up-vl">Сколько заработал, $</label><input type="text" id="up-v" placeholder="300" inputmode="numeric" autocomplete="off"></div>
-   <div class="fld" id="payf"><label>Подтверждение оплаты<em class="pv">видит только куратор</em></label>
+   <div class="fld" id="payf"><label>Подтверждение оплаты<em class="pv">видит только моя команда</em></label>
     <label class="dz sm" id="dz2" for="up-p"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><div><b>Скрин, где пришли деньги</b><span>банк, перевод, крипта</span></div></label>
     <input type="file" id="up-p" accept="image/*" multiple hidden>
     <div class="prev" id="prev2"></div></div>
@@ -469,7 +469,7 @@ button{font:inherit;color:inherit}
   <div class="udone" id="upd">
    <div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
    <h2>Кейс на проверке</h2>
-   <p>Куратор посмотрит его в течение дня и выложит на стену. Ты уже на шаг ближе к бонусу.</p>
+   <p>Моя команда посмотрит его в течение дня и выложит на стену. Ты уже на шаг ближе к бонусу.</p>
    <div class="gain" id="gain"></div><br>
    <button class="btn dk" id="upgo">К моим кейсам</button>
   </div>
@@ -574,7 +574,7 @@ let ver=1,coins=340,bought={};
 const PKG={n:'Silver',p:749},GOAL=PKG.p*5;
 const PKGS=[['Bronze',490],['Silver',749],['Gold',1500]];
 const R=[
- {ic:'look',b:'Разбор от куратора',x:0,s:'первые деньги'},
+ {ic:'look',b:'Разбор от моей команды',x:0,s:'первые деньги'},
  {ic:'bot',b:'Агент в подарок',x:1,s:'окупил курс'},
  {ic:'live',b:'Твой кейс в эфире Влада',x:2,s:'×2 от тарифа'},
  {ic:'chat',b:'Встреча с нашим экспертом',x:5,s:'×5, цель гарантии'},
@@ -582,13 +582,13 @@ const R=[
  {ic:'hand',b:'Встреча с Владом 1:1',x:20,s:'×20 от тарифа'}];
 const thr=r=>r.x?r.x*PKG.p:1;
 const SHOP=[
- {ic:'look',b:'Разбор кейса от куратора',s:'Голосовой разбор: что усилить и где взять еще клиентов',p:100},
+ {ic:'look',b:'Разбор кейса от моей команды',s:'Голосовой разбор: что усилить и где взять еще клиентов',p:100},
  {ic:'site',b:'Шаблоны сайтов под твою нишу',s:'Подборка готовых сайтов для агента',p:150},
  {ic:'bot',b:'Агент в подарок',s:'Любой агент, которого нет в твоем тарифе',p:400},
  {ic:'team',b:'Разбор проекта с командой',s:'30 минут созвона: воронка, оффер, цены',p:600},
  {ic:'live',b:'Твой кейс в эфире Влада',s:'Расскажешь свою историю на всю аудиторию',p:1000},
  {ic:'hand',b:'Встреча с Владом 1:1',s:'Час лично с Владом про твой проект',p:2500}];
-const EARN=[['up','Загрузил кейс',50],['img','Скрин или видео в кейсе',20],['coinic','Указал сумму',30],['vid','Видео-отзыв',100],['heart','Сторис с отметкой AI-Оператора',30],['chat','Помог в чате, куратор отметил',10]];
+const EARN=[['up','Загрузил кейс',50],['img','Скрин или видео в кейсе',20],['coinic','Указал сумму',30],['vid','Видео-отзыв',100],['heart','Сторис с отметкой AI-Оператора',30],['chat','Помог другому участнику',10]];
 const pl=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
 const cnt=()=>MY.reduce((a,c)=>a+(c.det?2:1),0);
 const money=()=>MY.reduce((a,c)=>a+(c.amt||0),0);
@@ -622,7 +622,7 @@ const drawMy=()=>{
 document.getElementById('mybody').addEventListener('click',e=>{
  const tb=e.target.closest('[data-tab]');if(tb){mt=tb.dataset.tab;drawMy();return}
  const c=e.target.closest('#mygrid .card');if(c){openCase(MY,+c.dataset.i);return}
- const b=e.target.closest('[data-buy]');if(b){const s=SHOP[+b.dataset.buy];if(coins>=s.p){coins-=s.p;bought[s.b]=1;drawMy();toast('Заявка на «'+s.b+'» ушла куратору')}}});
+ const b=e.target.closest('[data-buy]');if(b){const s=SHOP[+b.dataset.buy];if(coins>=s.p){coins-=s.p;bought[s.b]=1;drawMy();toast('Заявка на «'+s.b+'» ушла команде')}}});
 document.getElementById('vsw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ver=+b.dataset.v;document.querySelectorAll('#vsw button').forEach(x=>x.classList.toggle('on',x===b));drawMy()});
 
 
@@ -642,7 +642,7 @@ document.getElementById('efr').innerHTML=EFR.map(e=>`<div class="efc rec"><div c
 
 
 const upov=document.getElementById('upov'),upf=document.getElementById('upf'),upd=document.getElementById('upd');
-const UA=['AI-Охотник','AI-сайты','AI-видео','AI-монтаж','AI-продавец','AI-консультант','AI-таргетолог','AI-SEO','AI-ассистенты'];
+const UA=['AI-Охотник','AI-сайты','AI-дизайн','AI-видео','Контент-завод','AI-таргет','AI-SEO','AI-продавец'];
 document.getElementById('upa').innerHTML=UA.map(a=>`<button type="button">${a}</button>`).join('');
 let upk='earn';
 const Z={work:{a:[],i:'up-f',d:'dz',p:'prev'},pay:{a:[],i:'up-p',d:'dz2',p:'prev2'}};
