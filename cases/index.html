@@ -388,7 +388,7 @@ button{font:inherit;color:inherit}
  <main class="main">
 
   <section class="page" id="p-stena">
-   <div class="top"><div><h1>Стена кейсов</h1><p>Что ученики уже сделали с AI: скрины, видео, сайты <button class="how" id="how">Как это работает</button></p></div><button class="btn" data-up>Загрузить свой кейс</button></div>
+   <div class="top"><div><h1>Стена кейсов</h1><p>Что участники уже сделали с AI: скрины, видео, сайты <button class="how" id="how">Как это работает</button></p></div><button class="btn" data-up>Загрузить свой кейс</button></div>
    <div class="chips" id="chips"><button class="chip on" data-f="all">Все</button><button class="chip" data-f="earn">Заработали</button><button class="chip" data-f="self">Сделали себе</button></div>
    <div class="grid" id="grid"></div>
   </section>
@@ -548,7 +548,7 @@ const GC=`<div class="gtop"><span class="gseal">${svg('check')}</span><div><b>Г
 <div class="ginc"><span>${svg('bot')}Агенты</span><span>${svg('book')}Модули</span><span>${svg('live')}Q&amp;A-сессии</span></div>`;
 document.getElementById('gcard1').innerHTML=GC;
 const W=[
- ['Это не отзывы, это результаты','Тут наши ученики. Кто-то продал 6 сайтов по 500 $, кто-то запустил свой курс на 5 $ 000, кто-то заменил менеджера агентом. Открывай любой кейс: скрин, видео, сайт – все можно проверить.'],
+ ['Это не отзывы, это результаты','Тут наши участники. Кто-то продал 6 сайтов по 500 $, кто-то запустил свой курс на 5 $ 000, кто-то заменил менеджера агентом. Открывай любой кейс: скрин, видео, сайт – все можно проверить.'],
  ['Сделал – покажи','Продал сайт, бота, консультацию? Кидай кейс: сумма, скрин оплаты и ссылка на работу. Шкала растет в долларах, и по пути открываются бонусы: агент, эфир у Влада, встречи с экспертом и с Владом.'],
  ['Заработаешь ×5 от стоимости курса','Цель – заработать в 5 раз больше, чем стоил твой тариф. Не получится за 2 месяца – даем вечный доступ ко всем актуальным агентам, модулям и Q&A-сессиям. Учишься, пока не заработаешь.']
 ];
@@ -627,10 +627,10 @@ document.getElementById('vsw').addEventListener('click',e=>{const b=e.target.clo
 
 
 const AG=[];
-document.getElementById('ag').innerHTML=AG.map((a,i)=>`<div class="agc ${a[4]==='open'?'':'lock'}" style="animation-delay:${i*40}ms"><span class="ic">${svg(a[0],'width:24px;height:24px;fill:none;stroke-width:1.8')}</span><b>${a[1]}</b><p>${a[2]}</p>${a[3]?`<div class="rep">заменяет <b>${a[3]}</b></div>`:'<div class="rep">только для учеников курса</div>'}<div class="ft">${a[4]==='open'?`<span class="st ok">Открыт</span><button class="sbtn" data-demo="Агент откроется в твоем Claude">Открыть</button>`:a[4]==='soon'?`<span class="st wait">С модуля 6</span>`:`<span class="st wait">В тарифе Gold</span><button class="sbtn dk" data-gobonus>Забрать бонусом</button>`}</div></div>`).join('');
+document.getElementById('ag').innerHTML=AG.map((a,i)=>`<div class="agc ${a[4]==='open'?'':'lock'}" style="animation-delay:${i*40}ms"><span class="ic">${svg(a[0],'width:24px;height:24px;fill:none;stroke-width:1.8')}</span><b>${a[1]}</b><p>${a[2]}</p>${a[3]?`<div class="rep">заменяет <b>${a[3]}</b></div>`:'<div class="rep">только для участников курса</div>'}<div class="ft">${a[4]==='open'?`<span class="st ok">Открыт</span><button class="sbtn" data-demo="Агент откроется в твоем Claude">Открыть</button>`:a[4]==='soon'?`<span class="st wait">С модуля 6</span>`:`<span class="st wait">В тарифе Gold</span><button class="sbtn dk" data-gobonus>Забрать бонусом</button>`}</div></div>`).join('');
 document.getElementById('ag').addEventListener('click',e=>{if(e.target.closest('[data-gobonus]')){mt='bonus';location.hash='moi-kejsy'}});
 const MODS=[];
-const MD8=['21 декабря','28 декабря','4 января','11 января'];
+const MD8=['по расписанию','по расписанию','по расписанию','по расписанию'];
 document.getElementById('prog').innerHTML=`<div class="segs">${[0,1,2,3,4,5,6,7,8].map(i=>`<i class="${i<4?'on':i===4?'cur':''}"></i>`).join('')}</div><span><b>4 из 9</b>модулей пройдено</span>`;
 document.getElementById('mods').innerHTML=MODS.map((m,i)=>{const s=i<4?'done':i===4?'cur':i<9?'':'lock';
  const e=i<4?`${svg('check')}Пройден`:i===4?'Открыт сейчас':i<9?'Откроется '+MD8[i-5]:'В тарифе Gold';
