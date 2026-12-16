@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Платформа AI-Оператор</title>
+<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/intertight-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/intertight-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Oswald";font-style:normal;font-weight:200 700;font-display:swap;src:url(fonts/oswald-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:"Oswald";font-style:normal;font-weight:200 700;font-display:swap;src:url(fonts/oswald-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{--cream:#f4efe7;--paper:#fbf8f3;--ink:#0b0c0e;--soft:#41454c;--mut:#6a6e76;--hair:rgba(10,12,14,.1);--gold:#fdd506;--ease:cubic-bezier(.22,.61,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+button{font:inherit;color:inherit}
+.num{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600}
+.app{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100%}
+
+.side{background:var(--paper);border-right:1px solid var(--hair);padding:22px 14px 16px;display:flex;flex-direction:column;gap:3px;position:sticky;top:0;height:100vh;z-index:3}
+.logo{font:700 17px "Inter Tight",sans-serif;padding:0 10px 18px;display:flex;gap:9px;align-items:center}
+.logo i{width:24px;height:24px;border-radius:8px;background:var(--ink);display:inline-grid;place-items:center;flex:none}
+.logo i:after{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.nav{padding:10px 11px;border-radius:11px;color:var(--soft);display:flex;gap:11px;align-items:center;font-size:14.5px;text-decoration:none;transition:background .2s,color .2s;white-space:nowrap}
+.nav:hover{background:rgba(10,12,14,.05)}
+.nav svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7}
+.nav.on{background:var(--ink);color:#fff}
+.nav .cnt{margin-left:auto;font-size:12px;background:var(--gold);color:var(--ink);border-radius:99px;padding:0 7px;font-weight:600}
+.me{margin-top:auto;display:flex;gap:11px;align-items:center;padding:12px 8px 4px;border-top:1px solid var(--hair)}
+.me img{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none}
+.me b{display:block;font-size:14px;font-weight:600;line-height:1.2}
+.me span{font-size:12.5px;color:var(--mut)}
+
+.main{padding:30px clamp(18px,3vw,40px) 70px}
+.page{display:none}
+.page.on{display:block;animation:pin .45s var(--ease)}
+@keyframes pin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font:600 38px/1.05 "Inter Tight",sans-serif;margin:0}
+.top p{margin:7px 0 0;color:var(--mut)}
+.btn{background:var(--gold);color:var(--ink);border:0;border-radius:99px;padding:12px 20px;font-weight:600;font-size:14.5px;cursor:pointer;transition:transform .15s,background .2s;white-space:nowrap}
+.btn:hover{background:#ffe23a}.btn:active{transform:scale(.97)}
+.btn.dk{background:var(--ink);color:#fff}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.how{background:none;border:0;padding:0;margin-left:10px;font-weight:500;font-size:14px;color:var(--soft);border-bottom:1px solid currentColor;cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{padding:8px 16px;border-radius:99px;border:1px solid var(--hair);background:#fff;font-weight:500;font-size:14px;cursor:pointer;transition:background .2s,color .2s}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.demo{display:inline-block;font-size:12px;color:var(--mut);border:1px dashed rgba(10,12,14,.25);border-radius:99px;padding:2px 9px;margin-left:8px;vertical-align:middle}
+
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--hair);cursor:pointer;text-align:left;padding:0;transition:transform .25s var(--ease),box-shadow .25s;animation:cin .5s var(--ease) both}
+.card:hover{transform:translateY(-4px);box-shadow:0 26px 44px -30px rgba(20,24,30,.5)}
+@keyframes cin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ph{aspect-ratio:4/3;background:#e9e6df;overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
+.card:hover .ph img{transform:scale(1.04)}
+.ph .pl{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.ph .pl:after{content:"";border-left:9px solid var(--ink);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:2px}
+.bd{padding:13px 15px 16px}
+.bd .num{font-size:31px;line-height:1}
+.bd .num small{font:500 14px Inter,sans-serif;color:var(--mut)}
+.what{font-size:13.5px;color:var(--soft);margin:7px 0 10px;line-height:1.38}
+.who{font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;gap:6px 8px;align-items:center;flex-wrap:wrap}
+.st{font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.st.wait{background:#fff4b8}.st.ok{background:var(--ink);color:#fff}
+
+.ov{position:fixed;inset:0;background:rgba(11,12,14,.5);display:flex;align-items:center;justify-content:center;padding:24px;z-index:20;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.ov.on{opacity:1;visibility:visible;transition:opacity .3s}
+.ov>div{transform:translateY(16px) scale(.97);transition:transform .4s var(--ease)}
+.ov.on>div{transform:none}
+.box{background:#fff;border-radius:26px;width:min(980px,100%);height:min(660px,calc(100vh - 48px));display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.5)}
+.shot{background:var(--cream);position:relative;min-height:0}
+.sl{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.sl::-webkit-scrollbar{display:none}
+.sd{flex:0 0 100%;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;padding:22px 22px 66px;min-width:0}
+.sd img,.sd video{max-width:100%;max-height:100%;border-radius:14px;display:block;box-shadow:0 10px 30px -18px rgba(0,0,0,.45);background:#0b0c0e}
+.sd video{height:100%;aspect-ratio:9/16;object-fit:cover}
+.cc{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;align-items:center;gap:12px}
+.cc button{width:40px;height:40px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px -6px rgba(0,0,0,.35);cursor:pointer;font-size:16px}
+.cc button:disabled{opacity:.35;cursor:default}
+.cc span{font-weight:600;font-size:13px;background:rgba(255,255,255,.9);padding:6px 11px;border-radius:99px}
+.kind{position:absolute;top:14px;left:14px;font-weight:600;font-size:12px;background:var(--ink);color:#fff;padding:5px 10px;border-radius:99px}
+.info{padding:26px 28px 24px;overflow:auto;display:flex;flex-direction:column;gap:16px;position:relative}
+.x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--hair);background:#fff;font-size:20px;cursor:pointer;line-height:1;z-index:2}
+.info h2{font:600 26px/1.1 "Inter Tight",sans-serif;margin:0;padding-right:44px}
+.niche{color:var(--mut);margin-top:4px;font-size:14px}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big .num{font-size:54px;line-height:.95}
+.big span{color:var(--soft);font-size:14.5px}
+.note{font-size:13px;color:var(--mut);background:var(--cream);border-radius:12px;padding:9px 12px}
+.lbl{font-size:13px;color:var(--mut);margin-bottom:6px}
+.story{margin:0;font-size:15.5px;line-height:1.5}
+.q{background:var(--cream);border-radius:16px 16px 16px 4px;padding:11px 14px;font-size:14.5px;line-height:1.45;margin-bottom:8px;white-space:pre-line}
+.q time{display:block;color:var(--mut);font-size:12px;margin-top:5px}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools span{border:1px solid var(--hair);border-radius:99px;padding:4px 11px;font-size:13px}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:4px;align-items:center}
+.links a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:1px}
+.nb{margin-left:auto;display:flex;gap:8px}
+.nb button{width:40px;height:40px;border-radius:50%;border:1px solid var(--hair);background:#fff;cursor:pointer;font-size:16px}
+
+.wbox{background:#fff;border-radius:28px;width:min(560px,100%);overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.55)}
+.art{height:260px;background:var(--cream);position:relative;overflow:hidden}
+.stg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateX(30px);transition:opacity .4s,transform .4s var(--ease);pointer-events:none}
+.stg.on{opacity:1;transform:none}
+.fan{position:relative;width:400px;height:190px}
+.mc{position:absolute;top:10px;width:150px;background:#fff;border-radius:16px;border:1px solid var(--hair);overflow:hidden;box-shadow:0 18px 30px -22px rgba(0,0,0,.5)}
+.mc i{display:block;height:78px;background-size:cover}
+.mc b{display:block;padding:8px 10px 0;font:600 21px/1 Oswald,sans-serif;white-space:nowrap}
+.mc span{display:block;padding:3px 10px 10px;font-size:11.5px;color:var(--mut);white-space:nowrap}
+.mc:nth-child(1){left:0;transform:rotate(-8deg) translateY(14px)}
+.mc:nth-child(2){left:125px;z-index:2}
+.mc:nth-child(3){left:250px;text-align:right;transform:rotate(8deg) translateY(14px)}
+.up{width:340px;display:grid;gap:16px}
+.drop1{border:2px dashed rgba(10,12,14,.22);border-radius:18px;padding:12px;display:flex;gap:12px;align-items:center;background:#fff}
+.drop1 i{width:54px;height:54px;border-radius:10px;background-size:cover;background-position:center 30%;flex:none}
+.stg.on .drop1 i{animation:drp 2.8s infinite}
+.drop1 b{display:block;font-size:14px}.drop1 span{font-size:12.5px;color:var(--mut)}
+.road1{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.road1:before,.road1:after{content:"";position:absolute;left:12%;top:13px;height:3px}
+.road1:before{right:12%;background:rgba(10,12,14,.12)}
+.road1:after{background:var(--ink);width:0}
+.stg.on .road1:after{animation:fill 2.8s infinite}
+.pt{text-align:center;font-size:11.5px;color:var(--soft);position:relative;z-index:1}
+.pt u{display:block;width:29px;height:29px;margin:0 auto 6px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.pt.ok u{background:var(--ink)}.pt.gift u{background:var(--gold);border-color:var(--gold)}
+@keyframes drp{0%{transform:translateY(-14px);opacity:0}25%,100%{transform:none;opacity:1}}
+@keyframes fill{0%,25%{width:0}70%,100%{width:52%}}
+.gcard{width:min(400px,86%);background:#fff;border-radius:20px;padding:18px 20px 16px;box-shadow:0 22px 40px -28px rgba(0,0,0,.5);border:1px solid var(--hair)}
+.gtop{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.gseal{width:46px;height:46px;border-radius:50%;background:var(--gold);display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 3px #fff,0 0 0 1.5px var(--gold)}
+.gseal svg{width:22px;height:22px;stroke:var(--ink);stroke-width:2.6;fill:none}
+.gtop b{display:block;font:600 17px/1.2 "Inter Tight",sans-serif}
+.gtop span{font-size:12.5px;color:var(--mut)}
+.gbar{display:flex;height:34px;border-radius:10px;overflow:hidden;background:var(--cream)}
+.gbar i{display:flex;align-items:center;font-style:normal;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;width:0}
+.gbar .g1{background:var(--ink);color:#fff;padding-left:0;justify-content:center}
+.gbar .g2{background:var(--gold);justify-content:flex-end;padding-right:0}
+.gbar .g2 em{font:600 26px/1 Oswald,sans-serif;font-style:normal;margin-right:12px}
+.stg.on .gbar .g1,.gtr .gbar .g1{animation:g1 .9s .15s var(--ease) forwards}
+.stg.on .gbar .g2,.gtr .gbar .g2{animation:g2 .9s .9s var(--ease) forwards}
+@keyframes g1{to{width:38%}}@keyframes g2{to{width:62%}}
+.glab{display:grid;grid-template-columns:38% 62%;font-size:12px;color:var(--soft);margin-top:7px}
+.glab span:last-child{text-align:right}
+.ginc{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.ginc span{font-size:12.5px;border:1px solid var(--hair);border-radius:99px;padding:3px 10px;display:flex;gap:6px;align-items:center}
+.ginc svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8}
+.wtx{padding:24px 28px 24px}
+.wtx small{color:var(--mut);font-size:13px}
+.wtx h2{font:600 28px/1.1 "Inter Tight",sans-serif;margin:6px 0 10px}
+.wtx p{margin:0;color:var(--soft);font-size:15.5px;line-height:1.5;min-height:94px}
+.wft{display:flex;align-items:center;gap:12px;margin-top:20px}
+.dots{display:flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:99px;background:rgba(10,12,14,.18);transition:width .3s,background .3s}
+.dots i.on{width:24px;background:var(--ink)}
+.skip{margin-left:auto;background:none;border:0;color:var(--mut);font-weight:500;font-size:14px;cursor:pointer;padding:10px}
+.go{background:var(--ink);color:#fff;border:0;border-radius:99px;padding:13px 24px;font-weight:600;font-size:15px;cursor:pointer;min-width:130px;transition:background .25s,color .25s}
+.go.gold{background:var(--gold);color:var(--ink)}
+
+.vsw{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.seg{display:flex;background:#fff;border:1px solid var(--hair);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;border-radius:99px;padding:7px 14px;cursor:pointer;font-weight:500;font-size:13.5px;transition:background .2s,color .2s}
+.seg button.on{background:var(--ink);color:#fff}
+.hero{background:#fff;border:1px solid var(--hair);border-radius:24px;padding:24px;margin-bottom:18px}
+.hrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.hl small{color:var(--mut);font-size:13.5px}
+.hl h2{font:600 30px/1.1 "Inter Tight",sans-serif;margin:4px 0 10px}
+.stats{display:flex;gap:22px;flex-wrap:wrap}
+.stats div{font-size:13px;color:var(--mut)}
+.stats b{display:block;font:600 30px/1 Oswald,sans-serif;color:var(--ink);margin-bottom:3px}
+.nextc{background:var(--cream);border-radius:18px;padding:14px 16px;display:flex;gap:14px;align-items:center;width:min(360px,100%)}
+.nextc .ic{width:48px;height:48px;border-radius:14px;background:var(--gold);display:grid;place-items:center;flex:none}
+.ic svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:1.8}
+.nextc small{color:var(--mut);font-size:12.5px}
+.nextc b{display:block;font-size:15px;line-height:1.25}
+.bar{height:8px;border-radius:99px;background:rgba(10,12,14,.1);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:99px;transition:width .9s var(--ease)}
+.road{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:26px;position:relative}
+.road .ln,.road .lf{position:absolute;top:21px;left:calc(100%/12);height:3px;border-radius:3px}
+.road .ln{right:calc(100%/12);background:rgba(10,12,14,.1)}
+.road .lf{background:var(--ink);transition:width 1s var(--ease)}
+.rs{text-align:center;position:relative;padding:0 4px}
+.rs u{width:45px;height:45px;margin:0 auto 9px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid rgba(10,12,14,.18);position:relative;z-index:1;transition:background .4s,border-color .4s}
+.rs u svg{width:20px;height:20px;stroke:var(--mut);fill:none;stroke-width:1.8}
+.rs.ok u{background:var(--ink);border-color:var(--ink)}.rs.ok u svg{stroke:var(--gold)}
+.rs.cur u{border-color:var(--gold);background:var(--gold);box-shadow:0 0 0 6px rgba(253,213,6,.28)}.rs.cur u svg{stroke:var(--ink)}
+.rs b{display:block;font-size:13px;line-height:1.25}
+.rs span{display:block;font-size:12px;color:var(--mut);margin-top:3px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+.h3{font:600 20px "Inter Tight",sans-serif;margin:6px 0 12px;display:flex;align-items:baseline;gap:8px}
+.addc{border:2px dashed rgba(10,12,14,.2);border-radius:20px;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:260px;color:var(--soft);font-weight:600;transition:background .2s,border-color .2s}
+.addc:hover{background:#fff;border-color:var(--ink)}
+.addc i{width:48px;height:48px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-style:normal;font-size:26px;color:var(--ink)}
+.th{width:100%;height:100%;display:flex;flex-direction:column;gap:6px;padding:14px;background:linear-gradient(#efeae1,#e6e0d5)}
+.th .tb{display:flex;gap:4px}.th .tb i{width:7px;height:7px;border-radius:50%;background:rgba(10,12,14,.2)}
+.th .hd{height:46%;border-radius:8px;background:#0b0c0e;display:flex;align-items:flex-end;padding:8px}
+.th .hd b{height:8px;width:55%;border-radius:4px;background:var(--gold)}
+.th .ln2{height:7px;border-radius:4px;background:rgba(10,12,14,.14)}
+.th .bb{align-self:flex-start;max-width:78%;background:#fff;border-radius:10px 10px 10px 3px;padding:6px 9px;font-size:11px;color:var(--soft);line-height:1.3}
+.th .bb.me2{align-self:flex-end;background:var(--ink);color:#fff;border-radius:10px 10px 3px 10px}
+.gtr{background:var(--ink);color:#f4efe7;border-radius:24px;padding:22px}
+.gtr .gtop b{color:#fff}.gtr .gtop span{color:#9ba0a8}
+.gtr .gbar{background:rgba(244,239,231,.1)}
+.gtr .gbar .g1{background:#f4efe7;color:var(--ink)}
+.gtr .glab{color:#cfd2d6}
+.gday{display:flex;align-items:baseline;gap:8px;margin:2px 0 14px}
+.gday b{font:600 40px/1 Oswald,sans-serif;color:var(--gold)}
+.gday span{color:#9ba0a8;font-size:13.5px}
+.gtr p{font-size:14px;line-height:1.5;color:#cfd2d6;margin:14px 0 0}
+.tips{display:grid;gap:10px;margin-top:18px}
+.tip{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--hair);border-radius:16px;padding:12px 14px}
+.tip .ic{width:38px;height:38px;border-radius:12px;background:var(--cream);display:grid;place-items:center;flex:none}
+.tip .ic svg{width:19px;height:19px}
+.tip b{display:block;font-size:14px;line-height:1.3}.tip span{font-size:12.5px;color:var(--mut)}
+.tip em{margin-left:auto;font-style:normal;font:600 18px Oswald,sans-serif;white-space:nowrap}
+.coin{display:inline-grid;place-items:center;width:1em;height:1em;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 .12em #e6be00;vertical-align:-.12em}
+.coin:after{content:"";width:.34em;height:.34em;border-radius:50%;border:.08em solid var(--ink)}
+.shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.si{background:#fff;border:1px solid var(--hair);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.si .ic{width:46px;height:46px;border-radius:14px;background:var(--cream);display:grid;place-items:center}
+.si b{font-size:15px;line-height:1.3}
+.si span{font-size:13px;color:var(--mut);line-height:1.35}
+.si .pr{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.si .pr em{font:600 22px Oswald,sans-serif;font-style:normal;display:flex;gap:6px;align-items:center}
+.si .pr button{border:0;border-radius:99px;padding:9px 14px;font-weight:600;font-size:13px;cursor:pointer;background:var(--ink);color:#fff}
+.si .pr button:disabled{background:rgba(10,12,14,.08);color:var(--mut);cursor:default}
+
+.ag{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.agc{background:#fff;border:1px solid var(--hair);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px;animation:cin .5s var(--ease) both}
+.agc .ic{width:50px;height:50px;border-radius:15px;background:var(--ink);display:grid;place-items:center}
+.agc .ic svg{stroke:var(--gold)}
+.agc.lock .ic{background:var(--cream)}.agc.lock .ic svg{stroke:var(--mut)}
+.agc b{font:600 18px "Inter Tight",sans-serif}
+.agc p{margin:0;font-size:13.5px;color:var(--soft);line-height:1.4}
+.agc .rep{font-size:12.5px;color:var(--mut)}
+.agc .rep b{font:600 14px Inter,sans-serif;color:var(--ink)}
+.agc .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px;flex-wrap:wrap}
+.agc .ft .sbtn.dk{width:100%}
+.agc .ft a{font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--gold)}
+.mods{display:grid;gap:10px}
+.mod{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--hair);border-radius:18px;padding:14px 18px;animation:cin .5s var(--ease) both}
+.mod .mn{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:600 18px Oswald,sans-serif;background:var(--cream);flex:none}
+.mod.done .mn{background:var(--ink);color:var(--gold)}
+.mod.cur{border-color:var(--ink);box-shadow:0 0 0 3px rgba(253,213,6,.45)}
+.mod.cur .mn{background:var(--gold)}
+.mod.lock{opacity:.55}
+.mod b{display:block;font-size:15px}
+.mod span{font-size:13px;color:var(--mut)}
+.mod .rt{margin-left:auto;display:flex;align-items:center;font-style:normal;white-space:nowrap}
+.ef{display:grid;gap:12px}
+.efc{display:flex;gap:18px;align-items:center;background:#fff;border:1px solid var(--hair);border-radius:20px;padding:16px 18px;animation:cin .5s var(--ease) both}
+.efd{width:64px;text-align:center;flex:none}
+.efd b{display:block;font:600 32px/1 Oswald,sans-serif}
+.efd span{font-size:12px;color:var(--mut)}
+.efc h4{margin:0;font-size:16px}
+.efc p{margin:3px 0 0;font-size:13.5px;color:var(--mut)}
+.efc .btn{margin-left:auto}
+.efc.rec .efd b{font-size:24px;color:var(--mut)}
+
+.strip{background:#fff;border:1px solid var(--hair);border-radius:20px;padding:14px 18px;display:flex;align-items:center;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.strip .ic{width:48px;height:48px;border-radius:14px;background:var(--gold);display:grid;place-items:center;flex:none}
+.strip .sx{flex:1;min-width:200px}
+.strip small{color:var(--mut);font-size:12.5px;display:block}
+.strip b{font-size:16px;line-height:1.3}
+.strip .bar{max-width:420px}
+.strip .need{font-size:13.5px;color:var(--soft);white-space:nowrap}
+.strip .bal{display:flex;align-items:center;gap:10px;padding-right:14px;margin-right:2px;border-right:1px solid var(--hair)}
+.strip .bal .num{font-size:34px;line-height:1}
+.lnk{border:1px solid rgba(10,12,14,.16);background:#fff;border-radius:99px;padding:10px 16px;font-weight:600;font-size:13.5px;cursor:pointer;transition:background .2s,border-color .2s;white-space:nowrap}
+.lnk:hover{border-color:var(--ink)}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--hair);margin-bottom:22px}
+.tabs button{background:none;border:0;padding:0 0 12px;font-weight:600;font-size:15px;color:var(--mut);cursor:pointer;position:relative;transition:color .2s}
+.tabs button.on{color:var(--ink)}
+.tabs button.on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink)}
+.tabs .n{font-size:12px;background:var(--cream);border-radius:99px;padding:1px 7px;margin-left:6px;color:var(--ink)}
+.pane{animation:pin .4s var(--ease)}
+.rules{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.rules span{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--hair);border-radius:99px;padding:8px 14px;font-size:13.5px}
+.rules svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:1.8}
+.gbig{max-width:640px}
+.gmon{height:6px;border-radius:3px;background:rgba(244,239,231,.14);margin:-4px 0 18px;overflow:hidden}
+.gmon i{display:block;height:100%;background:var(--gold);border-radius:3px}
+.pk{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pk span{background:#fff;border:1px solid var(--hair);border-radius:14px;padding:8px 12px;font-size:13px;color:var(--soft)}
+.pk span b{display:block;color:var(--ink);font-size:13px}
+.pk span.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.strip .mon{display:flex;align-items:baseline;gap:6px;font-size:14.5px;color:var(--soft);font-weight:500}
+.strip .mon .num{font-size:30px;color:var(--ink);line-height:1.05}
+.strip .nxb{min-width:190px}
+.strip .nxb b{display:block;font-size:15px}
+.strip .nxb span{font-size:13px;color:var(--soft)}
+.thi{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--paper);text-align:center;padding:16px}
+.thi u{width:58px;height:58px;border-radius:18px;background:var(--ink);display:grid;place-items:center;margin-bottom:8px}
+.thi u svg{width:27px;height:27px;stroke:var(--gold);fill:none;stroke-width:1.7}
+.thi b{font:600 16px/1.25 "Inter Tight",sans-serif}
+.thi span{font-size:12.5px;color:var(--mut)}
+.gbig .gday b{font-size:64px}
+.sbtn{border:0;border-radius:99px;padding:9px 16px;font-weight:600;font-size:13.5px;cursor:pointer;background:var(--gold);color:var(--ink);transition:transform .15s;white-space:nowrap}
+.sbtn:active{transform:scale(.97)}
+.sbtn.dk{background:var(--ink);color:#fff}
+.prog{display:grid;gap:8px;min-width:260px}
+.segs{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
+.segs i{height:8px;border-radius:4px;background:rgba(10,12,14,.12)}
+.segs i.on{background:var(--ink)}.segs i.cur{background:var(--gold)}
+.prog span{font-size:13.5px;color:var(--soft)}
+.prog b{font-family:Oswald,sans-serif;font-size:20px;color:var(--ink);margin-right:4px}
+.mod em{font-size:12.5px;font-weight:600;border-radius:99px;padding:4px 11px;background:var(--cream);display:flex;gap:6px;align-items:center}
+.mod.done em{background:var(--ink);color:#fff}
+.mod.done em svg{width:13px;height:13px;stroke:var(--gold);fill:none;stroke-width:2.6}
+.mod.cur em{background:var(--gold);color:var(--ink)}
+.mod.lock em{background:none;border:1px solid var(--hair)}
+.mod .sbtn{margin-left:10px}
+.mod .ex{display:block;font-size:12.5px;color:var(--ink);font-weight:500;margin-top:2px}
+
+.pv{font-style:normal;margin-left:8px;font-size:12px;background:var(--cream);border-radius:99px;padding:2px 8px;color:var(--soft)}
+.dz.sm{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 16px}
+.dz.sm svg{margin:0;flex:none;width:26px;height:26px}
+.prev:not(:empty){margin-top:10px}
+.prev div.pay{outline:3px solid var(--gold);outline-offset:-3px}
+.lnks{display:grid;gap:8px}
+.lnkin{width:100%;border:1px solid rgba(10,12,14,.16);border-radius:14px;padding:12px 14px;font:16px Inter,sans-serif;background:#fff;color:var(--ink)}
+.lnkin:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px rgba(253,213,6,.5)}
+.addl{background:none;border:0;padding:8px 0 0;font-weight:600;font-size:13.5px;cursor:pointer;color:var(--soft)}
+.meter.warn{background:#fff4b8}
+
+.ubox{background:#fff;border-radius:26px;width:min(620px,100%);max-height:calc(100vh - 48px);overflow:auto;box-shadow:0 40px 90px -30px rgba(0,0,0,.5);position:relative}
+.uin{padding:26px 28px 24px;display:grid;gap:16px}
+.uin h2{font:600 26px/1.1 "Inter Tight",sans-serif;margin:0}
+.fld label{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
+.fld input[type=text],.fld textarea{width:100%;border:1px solid rgba(10,12,14,.16);border-radius:14px;padding:12px 14px;font:16px Inter,sans-serif;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.fld textarea{min-height:84px;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px rgba(253,213,6,.5)}
+.dz{border:2px dashed rgba(10,12,14,.22);border-radius:18px;padding:18px;text-align:center;cursor:pointer;transition:background .2s,border-color .2s;display:block}
+.dz.hov,.dz:hover{background:var(--cream);border-color:var(--ink)}
+.dz b{display:block;font-size:15px}.dz span{font-size:13px;color:var(--mut)}
+.dz svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.7;margin-bottom:6px}
+.prev{display:flex;gap:10px;flex-wrap:wrap}
+.prev div{width:84px;height:84px;border-radius:12px;overflow:hidden;position:relative;background:#111;animation:cin .35s var(--ease) both}
+.prev img,.prev video{width:100%;height:100%;object-fit:cover}
+.prev button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;font-size:13px;line-height:1}
+.agch{display:flex;gap:6px;flex-wrap:wrap}
+.agch button{border:1px solid var(--hair);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer}
+.agch button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:#0b0c0e}
+.meter{display:flex;align-items:center;gap:12px;background:var(--cream);border-radius:14px;padding:11px 14px}
+.meter .dd{display:flex;gap:4px}
+.meter .dd i{width:18px;height:6px;border-radius:3px;background:rgba(10,12,14,.15);transition:background .3s}
+.meter .dd i.on{background:var(--ink)}
+.meter span{font-size:13px;color:var(--soft)}
+.ufoot{display:flex;justify-content:flex-end;gap:10px}
+.udone{padding:44px 28px 30px;text-align:center;display:none}
+.udone.on{display:block}
+.udone .ok{width:78px;height:78px;border-radius:50%;background:var(--gold);display:grid;place-items:center;margin:0 auto 18px;animation:pop .6s var(--ease)}
+.udone .ok svg{width:36px;height:36px;stroke:var(--ink);stroke-width:2.6;fill:none;stroke-dasharray:40;stroke-dashoffset:40;animation:drw .5s .3s forwards}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.08)}100%{transform:none}}
+@keyframes drw{to{stroke-dashoffset:0}}
+.udone h2{font:600 26px "Inter Tight",sans-serif;margin:0 0 8px}
+.udone p{color:var(--soft);margin:0 auto 20px;max-width:400px}
+.gain{display:inline-flex;gap:8px;align-items:center;background:var(--cream);border-radius:99px;padding:8px 16px;font-weight:600;margin-bottom:22px}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--ink);color:#fff;border-radius:16px;padding:13px 18px;display:flex;gap:12px;align-items:center;opacity:0;transition:opacity .3s,transform .4s var(--ease);z-index:40;max-width:calc(100% - 32px);font-size:14.5px}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast i{width:28px;height:28px;border-radius:50%;background:var(--gold);flex:none;display:grid;place-items:center}
+.toast i svg{width:15px;height:15px;stroke:var(--ink);stroke-width:2.6;fill:none}
+@media(max-width:1180px){.two{grid-template-columns:1fr}}
+@media(max-width:820px){.app{grid-template-columns:1fr}.side{position:sticky;height:auto;flex-direction:row;overflow-x:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--hair);gap:4px}.logo{padding:0 8px 0 4px}.logo span{display:none}.me{display:none}.nav .cnt{display:none}.side .nav,.side .logo{flex:none}
+.box{grid-template-columns:1fr;grid-template-rows:46% minmax(0,1fr);height:calc(100vh - 32px)}.road{grid-template-columns:repeat(3,1fr);row-gap:18px}.road .ln,.road .lf{display:none}}
+@media(max-width:480px){.fan{transform:scale(.78)}.up{width:290px}.art{height:230px}.top h1{font-size:32px}}
+@media(max-width:1200px){.grid,.ag{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.grid,.ag,.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid,.ag,.shop{grid-template-columns:1fr}.mod{flex-wrap:wrap}.mod .rt{margin-left:62px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.gbar .g1{width:38%}.gbar .g2{width:62%}}
+.app{display:block}.main{padding:34px 34px 40px}.demo{white-space:nowrap}
+.top h1{font-size:46px}.top p{font-size:18px}.tabs button{font-size:19px}
+.road{grid-template-columns:repeat(3,1fr)!important;row-gap:38px!important}.road .ln,.road .lf{display:none}.rs b{font-size:19px!important;line-height:1.25}.rs span{font-size:16px!important;line-height:1.35}
+.rules span{font-size:16px}.strip small,.strip .nxb span{font-size:15px!important}.strip .nxb b{font-size:17px!important}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.gbig p,.glab,.gtop span{font-size:17px!important}.pk span{font-size:17px!important}
+</style>
+</head>
+<body>
+<div class="app">
+ 
+ <main class="main">
+
+  <section class="page" id="p-stena">
+   <div class="top"><div><h1>Стена кейсов</h1><p>Что ученики уже сделали с AI: скрины, видео, сайты <button class="how" id="how">Как это работает</button></p></div><button class="btn" data-up>Загрузить свой кейс</button></div>
+   <div class="chips" id="chips"><button class="chip on" data-f="all">Все</button><button class="chip" data-f="earn">Заработали</button><button class="chip" data-f="self">Сделали себе</button></div>
+   <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="page" id="p-moi-kejsy">
+   <div class="top"><div><h1>Мои кейсы</h1><p>Загружай результаты и забирай бонусы <span class="demo">демо-данные</span></p></div>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="seg" id="vsw" style="display:none"><button data-v="1" class="on">Без монет</button></div><button class="btn" data-up>Загрузить кейс</button></div></div>
+   <div id="mybody"></div>
+  </section>
+
+  <section class="page" id="p-agenty">
+   <div class="top"><div><h1>Агенты</h1><p>Твоя AI-команда: что открыто в Silver и что можно забрать за кейсы</p></div></div>
+   <div class="ag" id="ag"></div>
+  </section>
+
+  <section class="page" id="p-obuchenie">
+   <div class="top"><div><h1>Обучение</h1><p>AI-Оператор · тариф Silver · новый модуль каждый понедельник</p></div><div class="prog" id="prog"></div></div>
+   <div class="mods" id="mods"></div>
+  </section>
+
+  <section class="page" id="p-efiry">
+   <div class="top"><div><h1>Эфиры</h1><p>Q&amp;A с Владом, разборы и записи <span class="demo">демо-расписание</span></p></div></div>
+   <div class="h3">Ближайшие</div>
+   <div class="ef" id="efn"></div>
+   <div class="h3" style="margin-top:26px">Записи</div>
+   <div class="ef" id="efr"></div>
+  </section>
+
+ </main>
+</div>
+
+<div class="ov" id="wel">
+ <div class="wbox" role="dialog" aria-modal="true" aria-labelledby="wt">
+  <div class="art">
+   <div class="stg on">
+    <div class="fan"></div></div><div class="stg"></div><div class="stg"><div class="gcard" id="gcard1"></div>
+   </div>
+  </div>
+  <div class="wtx">
+   <small id="wn">1 из 3</small>
+   <h2 id="wt"></h2>
+   <p id="wp"></p>
+   <div class="wft"><div class="dots" id="dots"><i class="on"></i><i></i><i></i></div><button class="skip" id="skip">Пропустить</button><button class="go" id="go">Дальше</button></div>
+  </div>
+ </div>
+</div>
+
+<div class="ov" id="ov">
+ <div class="box" role="dialog" aria-modal="true">
+  <div class="shot" id="shot"></div>
+  <div class="info" id="info"></div>
+ </div>
+</div>
+
+<div class="ov" id="upov">
+ <div class="ubox" role="dialog" aria-modal="true" aria-labelledby="uph">
+  <button class="x" id="upx" aria-label="Закрыть">×</button>
+  <form class="uin" id="upf">
+   <h2 id="uph">Новый кейс</h2>
+   <div class="seg" id="upk" style="align-self:start;width:max-content"><button type="button" data-k="earn" class="on">Заработал</button><button type="button" data-k="self">Сделал себе</button></div>
+   <div class="fld"><label for="up-t">Что сделал</label><input type="text" id="up-t" placeholder="Например: продал сайт стоматологии" autocomplete="off"></div>
+   <div class="fld"><label for="up-v" id="up-vl">Сколько заработал, $</label><input type="text" id="up-v" placeholder="300" inputmode="numeric" autocomplete="off"></div>
+   <div class="fld" id="payf"><label>Подтверждение оплаты<em class="pv">видит только куратор</em></label>
+    <label class="dz sm" id="dz2" for="up-p"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><div><b>Скрин, где пришли деньги</b><span>банк, перевод, крипта</span></div></label>
+    <input type="file" id="up-p" accept="image/*" multiple hidden>
+    <div class="prev" id="prev2"></div></div>
+   <div class="fld"><label id="wl">Сам кейс</label>
+    <label class="dz" id="dz" for="up-f"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg><b>Работа и отзыв клиента</b><span>скрины, видео, переписка – перетащи или нажми</span></label>
+    <input type="file" id="up-f" accept="image/*,video/*" multiple hidden>
+    <div class="prev" id="prev"></div></div>
+   <div class="fld"><label for="up-l0">Ссылки на работу</label><div class="lnks" id="lnks"><input type="text" class="lnkin" id="up-l0" placeholder="https://  сайт, ролик, бот" autocomplete="off"></div><button type="button" class="addl" id="addl">+ еще ссылка</button></div>
+   <div class="fld"><label for="up-s">Как было и как стало</label><textarea id="up-s" placeholder="Раньше сайт у студии стоил 800 $ и неделю. Сделал с агентом за вечер, клиент нашелся через Охотника."></textarea></div>
+   <div class="fld"><label>Что помогло</label><div class="agch" id="upa"></div></div>
+   <label class="chk"><input type="checkbox" id="up-w" checked>Показать на стене кейсов</label>
+   <div class="meter"><div class="dd" id="mdd"><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="mtx">Заполни подробнее – подробный кейс засчитывается за два</span></div>
+   <div class="ufoot"><button type="button" class="btn dk" style="background:#fff;color:var(--ink);border:1px solid var(--hair)" id="upc">Отмена</button><button class="btn" id="ups" disabled>Отправить кейс</button></div>
+  </form>
+  <div class="udone" id="upd">
+   <div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+   <h2>Кейс на проверке</h2>
+   <p>Куратор посмотрит его в течение дня и выложит на стену. Ты уже на шаг ближе к бонусу.</p>
+   <div class="gain" id="gain"></div><br>
+   <button class="btn dk" id="upgo">К моим кейсам</button>
+  </div>
+ </div>
+</div>
+
+<div class="toast" id="toast"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span id="tt"></span></div>
+
+<script>
+{
+const F='media/';
+const IC={
+ site:'<path d="M4 6h16v12H4zM4 9h16"/>',cut:'<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8l12 9M8 16l12-9"/>',
+ vid:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',chat:'<path d="M5 5h14v10H9l-4 4z"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0012 0M12 17v4"/>',tgt:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/>',
+ seo:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',hunt:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="5"/>',
+ look:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',bot:'<rect x="5" y="7" width="14" height="11" rx="3"/><path d="M9 7V5h6v2M9.5 12h.01M14.5 12h.01"/>',
+ team:'<circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M15 15c3 0 6 1 6 4"/>',live:'<circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 000 11.4M17.7 6.3a8 8 0 010 11.4"/>',
+ hand:'<path d="M7 11V6a1.5 1.5 0 013 0v5M10 10V4.5a1.5 1.5 0 013 0V10M13 10V5.5a1.5 1.5 0 013 0V12M16 9.5a1.5 1.5 0 013 0V14a7 7 0 01-7 7h-1a6 6 0 01-5-2.7L4 15a1.5 1.5 0 012.5-1.6L7 14"/>',
+ gift:'<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1s4 1 6 1c2 0 6 2 6-1s-4-3-6 1"/>',
+ star:'<path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4 7.2 18.9l.9-5.4L4.2 9.7l5.4-.8z"/>',book:'<path d="M5 4h10a4 4 0 014 4v12H9a4 4 0 01-4-4z"/><path d="M5 16a4 4 0 014-4h10"/>',
+ up:'<path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/>',img:'<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20 16l-5-5-8 8"/>',
+ coinic:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/>',heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'};
+const svg=(k,s)=>`<svg viewBox="0 0 24 24"${s?` style="${s}"`:''}>${IC[k]}</svg>`;
+const es=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MO=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const dt=s=>{if(!s)return '';const [y,m,d]=s.split('-');return +d+' '+MO[m-1]+' '+y};
+const toastEl=document.getElementById('toast');let tto;
+const toast=t=>{document.getElementById('tt').textContent=t;toastEl.classList.add('on');clearTimeout(tto);tto=setTimeout(()=>toastEl.classList.remove('on'),2800)};
+
+
+const C=[];
+const media=c=>c.m||[{i:c.img}];
+const hasV=c=>media(c).some(m=>m.v);
+
+
+const grid=document.getElementById('grid');
+let f='all',cur=0,list=C,src='wall';
+const cardH=(c,i,extra)=>`<button class="card" data-i="${i}" style="animation-delay:${Math.min(i,12)*35}ms"><div class="ph">${c.th?c.th:`<img src="${c.img.startsWith('blob:')?c.img:F+c.img}" alt="" style="object-position:center ${c.y||30}%" loading="lazy">`}${hasV(c)?'<i class="pl"></i>':''}</div><div class="bd"><div class="num">${es(c.v)}${c.vu?`<small>${es(c.vu)}</small>`:''}</div><div class="what">${es(c.w)}</div><div class="who"><span>${es(c.n)}</span>${extra||''}</div></div></button>`;
+const drawWall=()=>{list=C.filter(c=>f==='all'||c.k===f);grid.innerHTML=list.map((c,i)=>cardH(c,i)).join('')};
+grid.addEventListener('click',e=>{const b=e.target.closest('.card');if(b){src='wall';openCase(list,+b.dataset.i)}});
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f=b.dataset.f;document.querySelectorAll('#chips .chip').forEach(x=>x.classList.toggle('on',x===b));drawWall()});
+
+
+const ov=document.getElementById('ov');let olist=C;
+const openCase=(L,i)=>{olist=L;cur=(i+L.length)%L.length;const c=L[cur];const md=media(c);
+ const sh=document.getElementById('shot');
+ sh.innerHTML=`<div class="sl" id="sl">${md.map(m=>`<div class="sd">${m.v?`<video src="${F}${m.v}.mp4" poster="${F}posters_${m.v}.jpg" controls playsinline preload="metadata"></video>`:m.b?(m.bv?`<video src="${m.b}" controls playsinline></video>`:`<img src="${m.b}" alt="">`):m.th?`<div style="width:100%;height:100%;border-radius:14px;overflow:hidden">${m.th}</div>`:`<img src="${F}${m.i}" alt="">`}</div>`).join('')}</div><span class="kind" id="kd"></span>${md.length>1?`<div class="cc"><button id="cp" aria-label="Назад">←</button><span id="cn"></span><button id="cx" aria-label="Вперед">→</button></div>`:''}`;
+ const sl=document.getElementById('sl'),kd=document.getElementById('kd');
+ const at=()=>sl.clientWidth?Math.min(md.length-1,Math.max(0,Math.round(sl.scrollLeft/sl.clientWidth))):0;
+ const upd=()=>{const k=at();kd.textContent=md[k].pay?'Оплата':(md[k].v||md[k].bv)?'Видео':'Скрин';if(md.length>1){document.getElementById('cn').textContent=(k+1)+' / '+md.length;document.getElementById('cp').disabled=k===0;document.getElementById('cx').disabled=k===md.length-1}sl.querySelectorAll('video').forEach((v,j)=>{if(!v.paused&&j!==k)v.pause()})};
+ const to=k=>sl.scrollTo({left:k*sl.clientWidth,behavior:'smooth'});
+ sl.addEventListener('scroll',()=>requestAnimationFrame(upd));
+ if(md.length>1){document.getElementById('cp').onclick=()=>to(at()-1);document.getElementById('cx').onclick=()=>to(at()+1)}
+ upd();
+ document.getElementById('info').innerHTML=`<button class="x" id="x" aria-label="Закрыть">×</button>
+ <div><h2>${es(c.n)}</h2><div class="niche">${es(c.ni)}</div></div>
+ <div class="big"><span class="num">${es(c.v)}${c.vu?es(c.vu):''}</span><span>${es(c.vs)}</span></div>
+ ${c.e?`<div class="note">${es(c.e)}</div>`:''}
+ ${c.status?`<div class="note">Статус: ${es(c.status)}</div>`:''}
+ <div><div class="lbl">${c.g===2?'Что сделано':'Что сделал'+(c.g?'а':'')}</div><p class="story">${es(c.st)}</p></div>
+ ${c.q&&c.q.length?`<div><div class="lbl">Своими словами</div>${c.q.map(q=>`<div class="q">${es(q[0])}<time>${dt(q[1])}</time></div>`).join('')}</div>`:''}
+ ${c.t&&c.t.length?`<div><div class="lbl">Что помогло</div><div class="tools">${c.t.map(t=>`<span>${es(t)}</span>`).join('')}</div></div>`:''}
+ <div class="links">${(c.l||[]).map(l=>`<a href="${es(l[1])}" target="_blank" rel="noopener">${es(l[0])} ↗</a>`).join('')}${L.length>1?`<div class="nb"><button id="pv" aria-label="Предыдущий">←</button><button id="nx" aria-label="Следующий">→</button></div>`:''}</div>`;
+ ov.classList.add('on');
+ document.getElementById('x').onclick=closeCase;
+ if(L.length>1){document.getElementById('pv').onclick=()=>openCase(olist,cur-1);document.getElementById('nx').onclick=()=>openCase(olist,cur+1)}};
+const closeCase=()=>{ov.classList.remove('on');ov.querySelectorAll('video').forEach(v=>v.pause())};
+ov.addEventListener('click',e=>{if(e.target===ov)closeCase()});
+
+
+const GC=`<div class="gtop"><span class="gseal">${svg('check')}</span><div><b>Гарантия результата</b><span>×5 от стоимости тарифа</span></div></div>
+<div class="gbar"><i class="g1">2 месяца</i><i class="g2"><em>∞</em></i></div>
+<div class="glab"><span>обучение</span><span>бесплатно, пока не заработаешь</span></div>
+<div class="ginc"><span>${svg('bot')}Агенты</span><span>${svg('book')}Модули</span><span>${svg('live')}Q&amp;A-сессии</span></div>`;
+document.getElementById('gcard1').innerHTML=GC;
+const W=[
+ ['Это не отзывы, это результаты','Тут наши ученики. Кто-то продал 6 сайтов по 500 $, кто-то запустил свой курс на 5 $ 000, кто-то заменил менеджера агентом. Открывай любой кейс: скрин, видео, сайт – все можно проверить.'],
+ ['Сделал – покажи','Продал сайт, бота, консультацию? Кидай кейс: сумма, скрин оплаты и ссылка на работу. Шкала растет в долларах, и по пути открываются бонусы: агент, эфир у Влада, встречи с экспертом и с Владом.'],
+ ['Заработаешь ×5 от стоимости курса','Цель – заработать в 5 раз больше, чем стоил твой тариф. Не получится за 2 месяца – даем вечный доступ ко всем актуальным агентам, модулям и Q&A-сессиям. Учишься, пока не заработаешь.']
+];
+const wel=document.getElementById('wel'),stg=[...wel.querySelectorAll('.stg')],dts=[...document.querySelectorAll('#dots i')],go=document.getElementById('go');
+let ws=0;
+const wshow=i=>{ws=i;stg.forEach((s,k)=>s.classList.toggle('on',k===i));dts.forEach((s,k)=>s.classList.toggle('on',k===i));
+ document.getElementById('wn').textContent=(i+1)+' из 3';document.getElementById('wt').textContent=W[i][0];document.getElementById('wp').textContent=W[i][1];
+ go.textContent=i===2?'Погнали':'Дальше';go.classList.toggle('gold',i===2)};
+const wclose=()=>wel.classList.remove('on');
+go.onclick=()=>ws<2?wshow(ws+1):wclose();
+document.getElementById('skip').onclick=wclose;
+document.getElementById('how').onclick=()=>{wshow(0);wel.classList.add('on')};
+
+
+const tile=(ic,a,b)=>`<div class="thi"><u>${svg(ic)}</u><b>${a}</b><span>${b}</span></div>`;
+const TH={site:tile('site','Сайт','стоматология'),up:tile('up','Мой кейс','скрин добавится после проверки')};
+const MY=[
+ {n:'Сайт для стоматологии',ni:'мой кейс',k:'earn',v:'300 $',vs:'за сайт',w:'Клиента нашел Охотник, сайт собрал агент за вечер',th:TH.site,m:[{th:TH.site}],status:'Засчитан',st:'Охотник нашел стоматологию со слабым сайтом. Агент собрал новый за вечер, клиент заплатил 300 $.',q:[],t:['AI-Охотник','AI-сайты'],l:[],amt:300},
+ {n:'AI-продавец для салона',ni:'мой кейс',k:'earn',v:'600 $',vs:'за настройку',w:'Бот записывает клиентов салона прямо в переписке',th:tile('chat','AI-продавец','салон красоты'),m:[{th:tile('chat','AI-продавец','салон красоты')}],status:'Засчитан',st:'Настроил салону AI-продавца: отвечает в мессенджере и записывает на услуги. Салон заплатил 600 $.',q:[],t:['AI-продавец'],l:[],amt:600},
+ {n:'Свой AI-ассистент',ni:'мой кейс',k:'self',v:'300 $',vu:'/мес',vs:'экономии',w:'Ассистент разбирает заявки вместо помощника на полставки',th:tile('bot','AI-ассистент','для себя'),m:[{th:tile('bot','AI-ассистент','для себя')}],status:'На проверке',st:'Ассистент каждое утро разбирает заявки и почту. Раньше на это платил помощнику 300 $ в месяц.',q:[],t:['AI-ассистенты'],l:[],amt:0}
+];
+let ver=1,coins=340,bought={};
+const PKG={n:'Silver',p:749},GOAL=PKG.p*5;
+const PKGS=[['Bronze',490],['Silver',749],['Gold',1500]];
+const R=[
+ {ic:'look',b:'Разбор от куратора',x:0,s:'первые деньги'},
+ {ic:'bot',b:'Агент в подарок',x:1,s:'окупил курс'},
+ {ic:'live',b:'Твой кейс в эфире Влада',x:2,s:'×2 от тарифа'},
+ {ic:'chat',b:'Встреча с нашим экспертом',x:5,s:'×5, цель гарантии'},
+ {ic:'team',b:'Страт-сессия твоего проекта с нашей командой',x:10,s:'×10 от тарифа'},
+ {ic:'hand',b:'Встреча с Владом 1:1',x:20,s:'×20 от тарифа'}];
+const thr=r=>r.x?r.x*PKG.p:1;
+const SHOP=[
+ {ic:'look',b:'Разбор кейса от куратора',s:'Голосовой разбор: что усилить и где взять еще клиентов',p:100},
+ {ic:'site',b:'Шаблоны сайтов под твою нишу',s:'Подборка готовых сайтов для агента',p:150},
+ {ic:'bot',b:'Агент в подарок',s:'Любой агент, которого нет в твоем тарифе',p:400},
+ {ic:'team',b:'Разбор проекта с командой',s:'30 минут созвона: воронка, оффер, цены',p:600},
+ {ic:'live',b:'Твой кейс в эфире Влада',s:'Расскажешь свою историю на всю аудиторию',p:1000},
+ {ic:'hand',b:'Встреча с Владом 1:1',s:'Час лично с Владом про твой проект',p:2500}];
+const EARN=[['up','Загрузил кейс',50],['img','Скрин или видео в кейсе',20],['coinic','Указал сумму',30],['vid','Видео-отзыв',100],['heart','Сторис с отметкой AI-Оператора',30],['chat','Помог в чате, куратор отметил',10]];
+const pl=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
+const cnt=()=>MY.reduce((a,c)=>a+(c.det?2:1),0);
+const money=()=>MY.reduce((a,c)=>a+(c.amt||0),0);
+const unl=r=>money()>=thr(r);
+const fmt=n=>n.toLocaleString('en-US')+'\u00a0$';
+const gDays=()=>{const t=new Date();t.setHours(0,0,0,0);const s=new Date(t);s.setDate(s.getDate()-22);const e=new Date(s);e.setMonth(e.getMonth()+2);const tot=Math.round((e-s)/864e5);return{day:23,tot,left:tot-22,end:e.getDate()+' '+MO[e.getMonth()]}};
+const gTracker=()=>{const g=gDays(),mo=money(),pc=Math.min(100,Math.round(mo/GOAL*100));return `<div class="gtr"><div class="gtop"><span class="gseal">${svg('check')}</span><div><b>Гарантия результата</b><span>Тариф ${PKG.n}: ${fmt(PKG.p)} × 5 = ${fmt(GOAL)}</span></div></div>
+ <div class="gday"><b>${fmt(mo)}</b><span>из ${fmt(GOAL)} заработано</span></div>
+ <div class="gmon"><i style="width:${pc}%"></i></div>
+ <div class="gbar"><i class="g1">2 месяца</i><i class="g2"><em>∞</em></i></div>
+ <div class="glab"><span>день ${g.day} из ${g.tot}</span><span>дальше бесплатно, пока не заработаешь</span></div>
+ <p>Цель – заработать ×5 от стоимости тарифа. Не получится за 2 месяца – даем вечный доступ ко всем актуальным агентам, модулям и Q&amp;A-сессиям. Учишься, пока не заработаешь.</p></div>
+ <div class="pk">${PKGS.map(([n,p])=>`<span class="${n===PKG.n?'on':''}"><b>${n}</b>${fmt(p)} → ${fmt(p*5)}</span>`).join('')}</div>`};
+let mt='bonus';
+const drawMy=()=>{
+ 
+ const mo=money(),ri=R.findIndex(r=>!unl(r)),nx=R[ri],pct=Math.min(100,Math.round(mo/GOAL*100));
+ const nxs=SHOP.find(x=>!bought[x.b]&&x.p>coins)||SHOP[SHOP.length-1];
+ const strip=ver===1?`<div class="strip"><span class="ic">${svg('coinic')}</span><div class="sx"><small>Заработано · тариф ${PKG.n}, цель ×5</small><div class="mon"><span class="num">${fmt(mo)}</span>из ${fmt(GOAL)}</div><div class="bar"><i style="width:${pct}%"></i></div></div>${nx?`<div class="nxb"><small>Следующий бонус</small><b>${es(nx.b)}</b><span>еще ${fmt(thr(nx)-mo)}</span></div>`:`<div class="nxb"><small>Бонусы</small><b>Все открыты</b></div>`}<button class="lnk" data-tab="bonus">Все бонусы</button></div>`
+  :`<div class="strip"><div class="bal"><span class="coin" style="font-size:30px"></span><span class="num">${coins}</span></div><div class="sx"><small>Копишь на</small><b>${es(nxs.b)}</b><div class="bar"><i style="width:${Math.min(100,Math.round(coins/nxs.p*100))}%"></i></div></div><span class="need">${coins>=nxs.p?'хватает':'еще '+(nxs.p-coins)+' монет'}</span><button class="lnk" data-tab="bonus">Магазин</button></div>`;
+ const tabs=`<div class="tabs"><button data-tab="cases" class="${mt==='cases'?'on':''}">Кейсы<span class="n">${MY.length}</span></button><button data-tab="bonus" class="${mt==='bonus'?'on':''}">${ver===1?'Бонусы':'Магазин'}</button><button data-tab="guar" class="${mt==='guar'?'on':''}">Гарантия</button></div>`;
+ let pane='';
+ if(mt==='cases')pane=`<div class="grid" id="mygrid">${MY.map((c,i)=>cardH(c,i,ver===1?`<span class="st ${c.status==='На проверке'?'wait':'ok'}">${es(c.status)}</span>`:`<span class="st wait">+${c.coins}</span>`)).join('')}<button class="addc" data-up><i>+</i>Загрузить кейс</button></div>`;
+ else if(mt==='bonus'&&ver===1)pane=`<div class="hero"><div class="road"><span class="ln"></span><span class="lf" style="width:calc((100% - 100%/6) * ${Math.max(0,R.filter(unl).length-1)/(R.length-1)})"></span>${R.map((r,i)=>`<div class="rs ${unl(r)?'ok':i===ri?'cur':''}"><u>${svg(unl(r)?'check':r.ic)}</u><b>${es(r.b)}</b><span>${r.x?fmt(thr(r))+' · ':''}${es(r.s)}</span></div>`).join('')}</div></div>
+  <div class="rules"><span>${svg('coinic')}Считаем деньги от клиентов со скрином оплаты</span><span>${svg('check')}Цель гарантии: ${fmt(PKG.p)} × 5 = ${fmt(GOAL)}</span></div>`;
+ else if(mt==='bonus')pane=`<div class="shop">${SHOP.map((x,i)=>`<div class="si"><span class="ic">${svg(x.ic)}</span><b>${es(x.b)}</b><span>${es(x.s)}</span><div class="pr"><em><span class="coin"></span>${x.p}</em><button data-buy="${i}" ${bought[x.b]||coins<x.p?'disabled':''}>${bought[x.b]?'Заявка ушла':'Забрать'}</button></div></div>`).join('')}</div>
+  <div class="h3" style="margin-top:26px;font-size:17px">За что дают монеты</div><div class="rules" style="margin-top:0">${EARN.map(e=>`<span>${svg(e[0])}${es(e[1])} <b>+${e[2]}</b></span>`).join('')}</div>`;
+ else pane=`<div class="gbig">${gTracker()}</div>`;
+ document.getElementById('mybody').innerHTML=strip+tabs+`<div class="pane">${pane}</div>`;
+};
+document.getElementById('mybody').addEventListener('click',e=>{
+ const tb=e.target.closest('[data-tab]');if(tb){mt=tb.dataset.tab;drawMy();return}
+ const c=e.target.closest('#mygrid .card');if(c){openCase(MY,+c.dataset.i);return}
+ const b=e.target.closest('[data-buy]');if(b){const s=SHOP[+b.dataset.buy];if(coins>=s.p){coins-=s.p;bought[s.b]=1;drawMy();toast('Заявка на «'+s.b+'» ушла куратору')}}});
+document.getElementById('vsw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ver=+b.dataset.v;document.querySelectorAll('#vsw button').forEach(x=>x.classList.toggle('on',x===b));drawMy()});
+
+
+const AG=[];
+document.getElementById('ag').innerHTML=AG.map((a,i)=>`<div class="agc ${a[4]==='open'?'':'lock'}" style="animation-delay:${i*40}ms"><span class="ic">${svg(a[0],'width:24px;height:24px;fill:none;stroke-width:1.8')}</span><b>${a[1]}</b><p>${a[2]}</p>${a[3]?`<div class="rep">заменяет <b>${a[3]}</b></div>`:'<div class="rep">только для учеников курса</div>'}<div class="ft">${a[4]==='open'?`<span class="st ok">Открыт</span><button class="sbtn" data-demo="Агент откроется в твоем Claude">Открыть</button>`:a[4]==='soon'?`<span class="st wait">С модуля 6</span>`:`<span class="st wait">В тарифе Gold</span><button class="sbtn dk" data-gobonus>Забрать бонусом</button>`}</div></div>`).join('');
+document.getElementById('ag').addEventListener('click',e=>{if(e.target.closest('[data-gobonus]')){mt='bonus';location.hash='moi-kejsy'}});
+const MODS=[];
+const MD8=['21 декабря','28 декабря','4 января','11 января'];
+document.getElementById('prog').innerHTML=`<div class="segs">${[0,1,2,3,4,5,6,7,8].map(i=>`<i class="${i<4?'on':i===4?'cur':''}"></i>`).join('')}</div><span><b>4 из 9</b>модулей пройдено</span>`;
+document.getElementById('mods').innerHTML=MODS.map((m,i)=>{const s=i<4?'done':i===4?'cur':i<9?'':'lock';
+ const e=i<4?`${svg('check')}Пройден`:i===4?'Открыт сейчас':i<9?'Откроется '+MD8[i-5]:'В тарифе Gold';
+ return `<div class="mod ${s}" style="animation-delay:${i*30}ms"><span class="mn">${s==='done'?svg('check','width:20px;height:20px;stroke:#fdd506;fill:none;stroke-width:2.4'):'M'+m[0]}</span><div><b>${m[1]}</b><span>${m[2]}</span>${i===4?'<span class="ex">Агент AI-сайты уже у тебя</span>':''}</div><div class="rt"><em>${e}</em>${i===4?'<button class="sbtn dk" data-demo="Откроется урок модуля 4">Продолжить</button>':''}</div></div>`}).join('');
+const EFN=[];
+const EFR=[];
+document.getElementById('efn').innerHTML=EFN.map((e,i)=>`<div class="efc" style="animation-delay:${i*40}ms"><div class="efd"><b>${e[0]}</b><span>${e[1]}</span></div><div><h4>${e[2]}</h4><p>${e[3]}</p></div><button class="btn" data-demo="Напомним за час до начала">Напомнить</button></div>`).join('');
+document.getElementById('efr').innerHTML=EFR.map(e=>`<div class="efc rec"><div class="efd"><b>${e[0]}</b><span>${e[1]}</span></div><div><h4>${e[2]}</h4><p>Запись · ${e[3]}</p></div><button class="btn dk" data-demo="Запись откроется в плеере">Смотреть</button></div>`).join('');
+
+
+const upov=document.getElementById('upov'),upf=document.getElementById('upf'),upd=document.getElementById('upd');
+const UA=['AI-Охотник','AI-сайты','AI-видео','AI-монтаж','AI-продавец','AI-консультант','AI-таргетолог','AI-SEO','AI-ассистенты'];
+document.getElementById('upa').innerHTML=UA.map(a=>`<button type="button">${a}</button>`).join('');
+let upk='earn';
+const Z={work:{a:[],i:'up-f',d:'dz',p:'prev'},pay:{a:[],i:'up-p',d:'dz2',p:'prev2'}};
+const ut=document.getElementById('up-t'),uv=document.getElementById('up-v'),us=document.getElementById('up-s'),lnks=document.getElementById('lnks');
+const links=()=>[...lnks.querySelectorAll('.lnkin')].map(x=>x.value.trim()).filter(Boolean);
+const agOn=()=>document.querySelectorAll('#upa .on').length>0;
+const detail=()=>[ut.value.trim().length>2,uv.value.trim().length>0,upk==='earn'?Z.pay.a.length>0:agOn(),Z.work.a.length>0,links().length>0,us.value.trim().length>40];
+const meter=()=>{const d=detail(),n=d.filter(Boolean).length,warn=upk==='earn'&&uv.value.trim()&&!Z.pay.a.length;
+ document.querySelectorAll('#mdd i').forEach((x,i)=>x.classList.toggle('on',i<n));
+ document.querySelector('.meter').classList.toggle('warn',!!warn);
+ document.getElementById('mtx').textContent=warn?'Без скрина оплаты сумма не засчитается':n>=5?'Подробный кейс – быстрее пройдет проверку':'Чем подробнее кейс, тем быстрее проверка';
+ document.getElementById('ups').disabled=!d[0]};
+const drawPrev=k=>{const z=Z[k];document.getElementById(z.p).innerHTML=z.a.map((f,i)=>`<div class="${k==='pay'?'pay':''}">${f.v?`<video src="${f.u}" muted></video>`:`<img src="${f.u}" alt="">`}<button type="button" data-rm="${i}" aria-label="Убрать">×</button></div>`).join('');meter()};
+Object.keys(Z).forEach(k=>{const z=Z[k],inp=document.getElementById(z.i),dz=document.getElementById(z.d);
+ const add=L=>{[...L].forEach(f=>{if(/^image\//.test(f.type)||(k==='work'&&/^video\//.test(f.type)))z.a.push({u:URL.createObjectURL(f),v:f.type.startsWith('video')})});drawPrev(k)};
+ inp.addEventListener('change',()=>{add(inp.files);inp.value=''});
+ ['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('hov')}));
+ ['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('hov')}));
+ dz.addEventListener('drop',e=>add(e.dataTransfer.files));
+ document.getElementById(z.p).addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){z.a.splice(+b.dataset.rm,1);drawPrev(k)}})});
+document.getElementById('addl').onclick=()=>{const n=lnks.children.length;if(n>=5)return;const i=document.createElement('input');i.type='text';i.className='lnkin';i.id='up-l'+n;i.placeholder='https://';i.autocomplete='off';lnks.appendChild(i);i.focus()};
+lnks.addEventListener('input',meter);
+document.getElementById('upa').addEventListener('click',e=>{const b=e.target.closest('button');if(b){b.classList.toggle('on');meter()}});
+document.getElementById('upk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;upk=b.dataset.k;document.querySelectorAll('#upk button').forEach(x=>x.classList.toggle('on',x===b));
+ const ea=upk==='earn';document.getElementById('payf').style.display=ea?'':'none';
+ document.getElementById('up-vl').textContent=ea?'Сколько заработал, $':'Сколько экономит, $ в месяц';uv.placeholder='300';
+ document.getElementById('wl').textContent=ea?'Сам кейс':'Результат';meter()});
+[ut,uv,us].forEach(x=>x.addEventListener('input',meter));
+const openUp=()=>{upf.style.display='';upd.classList.remove('on');upov.classList.add('on');setTimeout(()=>ut.focus(),300)};
+const closeUp=()=>upov.classList.remove('on');
+const resetUp=()=>{upf.reset();Z.work.a=[];Z.pay.a=[];lnks.innerHTML='<input type="text" class="lnkin" id="up-l0" placeholder="https://  сайт, ролик, бот" autocomplete="off">';drawPrev('work');drawPrev('pay');document.querySelectorAll('#upa .on').forEach(x=>x.classList.remove('on'))};
+document.addEventListener('click',e=>{const u=e.target.closest('[data-up]');if(u){e.preventDefault();openUp()}
+ const d=e.target.closest('[data-demo]');if(d){e.preventDefault();toast('Демо: '+d.dataset.demo)}});
+document.getElementById('upx').onclick=closeUp;document.getElementById('upc').onclick=closeUp;
+upov.addEventListener('click',e=>{if(e.target===upov)closeUp()});
+const toUrl=x=>{try{const u=new URL(/^https?:\/\//i.test(x)?x:'https://'+x);return /^https?:$/.test(u.protocol)?u:null}catch(err){return null}};
+upf.addEventListener('submit',e=>{e.preventDefault();
+ const det=detail().filter(Boolean).length>=5,paid=Z.pay.a.length>0;
+ const amt=upk==='earn'&&paid?(parseInt(uv.value.replace(/\D/g,''),10)||0):0;
+ const before=R.filter(unl).length;
+ const raw=parseInt(uv.value.replace(/\D/g,''),10)||0;
+ const val=raw?fmt(raw):'+1 кейс';
+ const m=[...Z.work.a.map(f=>f.v?{b:f.u,bv:1}:{b:f.u}),...Z.pay.a.map(f=>({b:f.u,pay:1}))];
+ const firstImg=Z.work.a.find(f=>!f.v)||Z.pay.a[0];
+ const L=links().map(toUrl).filter(Boolean).map(u=>[u.hostname.replace(/^www\./,''),u.href]);
+ MY.unshift({n:ut.value.trim(),ni:'мой кейс',k:upk,v:val,vu:upk==='self'&&raw?'/мес':'',vs:upk==='earn'?(paid?'заработано':'ждет скрин оплаты'):'экономии',w:us.value.trim()||ut.value.trim(),img:firstImg?firstImg.u:'',th:firstImg?'':TH.up,m:m.length?m:[{th:TH.up}],status:'На проверке',st:us.value.trim()||ut.value.trim(),q:[],t:[...document.querySelectorAll('#upa .on')].map(x=>x.textContent),l:L,amt,det:det?1:0,coins:0});
+ const after=R.filter(unl).length;
+ document.getElementById('gain').innerHTML=after>before?`${svg('gift','width:18px;height:18px;stroke:#0b0c0e;fill:none;stroke-width:1.8')}Открыт бонус: ${es(R[after-1].b)}`:amt?`+${fmt(amt)} к цели ×5`:upk==='earn'?'Кейс на проверке. Сумма засчитается со скрином оплаты':'Кейс на проверке';
+ upf.style.display='none';upd.classList.add('on');resetUp();drawMy();
+ if(after>before)setTimeout(()=>toast('Бонус открыт: '+R[after-1].b),900)});
+document.getElementById('upgo').onclick=()=>{closeUp();mt='cases';location.hash='moi-kejsy';drawMy()};
+
+
+const PAGES=['stena','moi-kejsy','agenty','obuchenie','efiry'];
+const route=()=>{const h=location.hash.slice(1);const p='moi-kejsy';
+ document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
+ document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('on',x.dataset.r===p));
+ if(p==='moi-kejsy')drawMy();window.scrollTo(0,0)};
+window.addEventListener('hashchange',route);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(upov.classList.contains('on'))closeUp();else if(ov.classList.contains('on'))closeCase();else if(wel.classList.contains('on'))wclose()}
+ if(ov.classList.contains('on')&&!upov.classList.contains('on')&&olist.length>1){if(e.key==='ArrowRight')openCase(olist,cur+1);if(e.key==='ArrowLeft')openCase(olist,cur-1)}});
+drawWall();drawMy();route();wshow(0);
+
+}
+
+document.addEventListener('keydown',e=>{if(document.querySelector('.ov.on')||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(/^(ArrowLeft|ArrowRight|PageUp|PageDown|Home|End)$/.test(e.key)){e.preventDefault();parent.postMessage({vecherKey:e.key},'*')}});
+</script>
+</body>
+</html>
